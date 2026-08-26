@@ -1,0 +1,36 @@
+# Project TODO
+
+- [x] Sustituir la identidad de la plataforma por Car Traders en navegación, portada y textos principales.
+- [x] Diseñar e incorporar un logotipo original, legible y confiable para Car Traders.
+- [x] Construir una portada elegante con buscador destacado, navegación por intención y llamadas a la acción de alta conversión.
+- [x] Implementar catálogo de vehículos usados con filtros, ordenamiento y tarjetas de vehículo enfocadas en conversión.
+- [x] Implementar flujo seguro de publicación y venta de vehículos con datos básicos y carga de fotografías.
+- [x] Implementar reportes de inspección verificada con lista de puntos críticos, dictamen y fotografías ilimitadas.
+- [x] Implementar perfiles de talleres mecánicos con datos de contacto, ubicación, fotografía y mapa.
+- [x] Implementar configuración de disponibilidad y reservas de citas para inspecciones.
+- [x] Implementar mapa, punto de encuentro e indicaciones hacia el taller en cada cita.
+- [x] Implementar notificaciones automáticas para solicitudes, confirmaciones, cambios y cancelaciones de citas para clientes y talleres.
+- [x] Implementar solicitud de crédito para Costa Rica, consentimiento de consulta, documentación SUGEF y adjuntos de respaldo.
+- [x] Implementar opción de anuncio destacado por USD 50 y preparar el flujo para pago con PayPal.
+- [x] Aplicar controles de privacidad, consentimiento y validación de archivos para flujos sensibles.
+- [x] Crear y ejecutar pruebas automatizadas de los flujos críticos.
+- [x] Revisar visualmente la experiencia en escritorio y móvil antes de la entrega.
+- [x] Corregir los errores de tipado y validar que las rutas de interfaz de Car Traders compilen correctamente.
+- [x] Implementar ordenamiento funcional y estados de carga, vacío y error en el catálogo.
+- [x] Validar disponibilidad del taller y conflictos antes de aceptar solicitudes de cita.
+- [x] Completar notificaciones para cliente y taller durante todos los cambios de estado de una cita.
+- [x] Revisar el límite de fotografías del reporte para que no contradiga el requisito funcional.
+- [ ] Conectar PayPal de forma segura mediante creación, captura y confirmación de órdenes antes de activar anuncios destacados.
+- [ ] Evaluar e integrar Google Pay mediante una pasarela compatible para el pago opcional de anuncios destacados.
+- [x] Mantener el formulario de promoción como pago preparado, sin captura activa, hasta activar PayPal.
+- [x] Documentar las credenciales, webhook y pruebas requeridas para activar PayPal al final.
+- [x] Agregar pruebas automatizadas de citas, notificaciones, validación de crédito y preparación de promociones.
+- [x] Mostrar un estado de error explícito si falla la consulta de inventario.
+- [x] Ignorar citas canceladas al validar conflictos de disponibilidad.
+- [x] Verificar que la guía de activación de PayPal quede incluida en el proyecto final.
+- [x] Probar los procedimientos de solicitud y actualización de citas, incluidos disponibilidad, conflictos y cancelaciones.
+- [x] Probar la creación de notificaciones para cliente y taller durante los cambios de cita.
+- [x] Probar la preparación de una promoción sin captura activa de pago.
+- [x] Probar el rechazo de una cita fuera de la disponibilidad habilitada del taller.
+- [x] Probar confirmación y reprogramación de una cita por el taller.
+- [x] Probar notificaciones al cliente y taller para confirmación, reprogramación y cancelación.
