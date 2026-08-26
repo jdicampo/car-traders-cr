@@ -51,6 +51,13 @@ export async function listVehicles() {
   return db.select().from(vehicles).where(eq(vehicles.status, "publicado")).orderBy(desc(vehicles.isFeatured), desc(vehicles.createdAt));
 }
 
+export async function getVehicleById(vehicleId: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const rows = await db.select().from(vehicles).where(and(eq(vehicles.id, vehicleId), eq(vehicles.status, "publicado"))).limit(1);
+  return rows[0];
+}
+
 export async function createVehicle(ownerId: number, input: VehicleInput) {
   const db = await getDb();
   if (!db) throw new Error("La base de datos no está disponible");
@@ -163,6 +170,12 @@ export async function createCreditApplication(userId: number, input: CreditInput
   if (!db) throw new Error("La base de datos no está disponible");
   const result = await db.insert(creditApplications).values({ ...input, userId });
   return Number(result[0].insertId);
+}
+
+export async function listCreditApplicationsForUser(userId: number) {
+  const db = await getDb();
+  if (!db) return [];
+  return db.select().from(creditApplications).where(eq(creditApplications.userId, userId)).orderBy(desc(creditApplications.createdAt));
 }
 
 export async function createPromotionOrder(userId: number, vehicleId: number) {

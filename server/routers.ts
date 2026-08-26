@@ -44,6 +44,7 @@ export const appRouter = router({
   }),
   marketplace: router({
     listVehicles: publicProcedure.query(() => db.listVehicles()),
+    getVehicle: publicProcedure.input(z.object({ id: z.number().int().positive() })).query(({ input }) => db.getVehicleById(input.id)),
     publishVehicle: protectedProcedure.input(vehicleSchema).mutation(async ({ ctx, input }) => ({ id: await db.createVehicle(ctx.user.id, input) })),
   }),
   inspections: router({
@@ -109,6 +110,7 @@ export const appRouter = router({
     }),
   }),
   credit: router({
+    mine: protectedProcedure.query(({ ctx }) => db.listCreditApplicationsForUser(ctx.user.id)),
     submit: protectedProcedure.input(creditSchema).mutation(async ({ ctx, input }) => {
       const id = await db.createCreditApplication(ctx.user.id, input);
       await db.createNotification(ctx.user.id, "credito", "Solicitud recibida", "Recibimos tu información. El estudio queda sujeto a revisión de la entidad financiera y de tu documentación.");

@@ -46,3 +46,7 @@
 - [x] Restringir la creación de inspecciones a perfiles de taller autorizados y administradores.
 - [x] Generar y descargar reportes de estado vehicular en PDF.
 - [x] Probar permisos de taller, selección de vehículo y generación de reporte descargable.
+- [x] Crear una página de detalle de vehículo con galería de fotos, especificaciones, estado y acciones de compra.
+- [x] Enlazar las tarjetas y el catálogo al detalle del vehículo seleccionado.
+- [x] Verificar y completar consultas persistentes para vehículos, talleres y solicitudes de financiamiento.
+- [x] Probar la recuperación de datos y la navegación del detalle en escritorio y móvil.

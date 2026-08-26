@@ -18,7 +18,7 @@ export function VehicleCard({ vehicle, preview = false }: { vehicle: VehiclePrev
       <h3>{vehicle.model}</h3><p className="vehicle-price">{price(vehicle.priceCrc)}</p>
       <div className="vehicle-meta"><span><Gauge size={15} /> {new Intl.NumberFormat("es-CR").format(vehicle.mileage)} km</span><span><GitCompareArrows size={15} /> {vehicle.transmission}</span></div>
       <p className="vehicle-location"><MapPin size={15} /> {vehicle.location}</p>
-      <Link className="card-link" href="/inspecciones">Ver detalle <span>→</span></Link>
+      <Link className="card-link" href={`/vehiculos/${vehicle.id}`}>Ver detalle <span>→</span></Link>
     </div>
   </article>;
 }
