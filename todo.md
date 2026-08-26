@@ -50,4 +50,4 @@
 - [x] Enlazar las tarjetas y el catálogo al detalle del vehículo seleccionado.
 - [x] Verificar y completar consultas persistentes para vehículos, talleres y solicitudes de financiamiento.
 - [x] Probar la recuperación de datos y la navegación del detalle en escritorio y móvil.
-- [ ] Crear una copia privada de Car Traders en GitHub y verificar la rama principal remota.
+- [x] Crear una copia privada de Car Traders en GitHub y verificar la rama principal remota.
