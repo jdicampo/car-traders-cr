@@ -58,11 +58,17 @@ export async function createVehicle(ownerId: number, input: VehicleInput) {
   return Number(result[0].insertId);
 }
 
-export async function createInspection(ownerId: number, input: InspectionInput) {
+export async function createInspection(ownerId: number, input: InspectionInput, workshopId?: number) {
   const db = await getDb();
   if (!db) throw new Error("La base de datos no está disponible");
-  const result = await db.insert(inspectionReports).values({ ...input, ownerId, inspectionDate: new Date(input.inspectionDate) });
+  const result = await db.insert(inspectionReports).values({ ...input, ownerId, workshopId, inspectionDate: new Date(input.inspectionDate) });
   return Number(result[0].insertId);
+}
+
+export async function listInspectionReports(ownerId: number, isAdmin: boolean) {
+  const db = await getDb();
+  if (!db) return [];
+  return isAdmin ? db.select().from(inspectionReports).orderBy(desc(inspectionReports.createdAt)) : db.select().from(inspectionReports).where(eq(inspectionReports.ownerId, ownerId)).orderBy(desc(inspectionReports.createdAt));
 }
 
 export async function listWorkshops() {
@@ -88,6 +94,20 @@ export async function getWorkshop(workshopId: number) {
   const db = await getDb();
   if (!db) return undefined;
   const rows = await db.select().from(workshops).where(eq(workshops.id, workshopId)).limit(1);
+  return rows[0];
+}
+
+export async function getWorkshopByOwner(ownerId: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const rows = await db.select().from(workshops).where(eq(workshops.ownerId, ownerId)).limit(1);
+  return rows[0];
+}
+
+export async function getPublishedVehicle(vehicleId: number) {
+  const db = await getDb();
+  if (!db) return undefined;
+  const rows = await db.select().from(vehicles).where(and(eq(vehicles.id, vehicleId), eq(vehicles.status, "publicado"))).limit(1);
   return rows[0];
 }
 

@@ -11,6 +11,7 @@ const navItems = [
   ["Vender", "/vender"],
   ["Inspecciones", "/inspecciones"],
   ["Talleres", "/talleres"],
+  ["Soy taller", "/talleres/registro"],
   ["Financiamiento", "/credito"],
 ] as const;
 

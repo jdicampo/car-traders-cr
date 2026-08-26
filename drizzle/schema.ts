@@ -38,6 +38,7 @@ export const inspectionReports = mysqlTable("inspectionReports", {
   id: int("id").autoincrement().primaryKey(),
   listingId: int("listingId"),
   ownerId: int("ownerId").notNull(),
+  workshopId: int("workshopId"),
   vehicleLabel: varchar("vehicleLabel", { length: 160 }).notNull(),
   vin: varchar("vin", { length: 32 }).notNull(),
   plate: varchar("plate", { length: 16 }).notNull(),

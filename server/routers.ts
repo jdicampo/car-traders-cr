@@ -16,6 +16,13 @@ const uploadSchema = z.object({
   dataUrl: z.string().min(32).max(8_000_000),
 });
 
+async function getInspectorAccess(user: { id: number; role: "user" | "admin" }) {
+  if (user.role === "admin") return { isAdmin: true, workshop: undefined };
+  const workshop = await db.getWorkshopByOwner(user.id);
+  if (!workshop) throw new TRPCError({ code: "FORBIDDEN", message: "El dashboard de inspecciones solo está disponible para talleres registrados o administradores." });
+  return { isAdmin: false, workshop };
+}
+
 export const appRouter = router({
   system: systemRouter,
   auth: router({
@@ -40,7 +47,27 @@ export const appRouter = router({
     publishVehicle: protectedProcedure.input(vehicleSchema).mutation(async ({ ctx, input }) => ({ id: await db.createVehicle(ctx.user.id, input) })),
   }),
   inspections: router({
-    submit: protectedProcedure.input(inspectionSchema).mutation(async ({ ctx, input }) => ({ id: await db.createInspection(ctx.user.id, input) })),
+    access: protectedProcedure.query(async ({ ctx }) => {
+      const access = await getInspectorAccess(ctx.user);
+      return { isAdmin: access.isAdmin, workshop: access.workshop ?? null };
+    }),
+    dashboardVehicles: protectedProcedure.query(async ({ ctx }) => {
+      await getInspectorAccess(ctx.user);
+      return db.listVehicles();
+    }),
+    listReports: protectedProcedure.query(async ({ ctx }) => {
+      const access = await getInspectorAccess(ctx.user);
+      return db.listInspectionReports(ctx.user.id, access.isAdmin);
+    }),
+    submit: protectedProcedure.input(inspectionSchema).mutation(async ({ ctx, input }) => {
+      const access = await getInspectorAccess(ctx.user);
+      const vehicle = await db.getPublishedVehicle(input.listingId);
+      if (!vehicle) throw new TRPCError({ code: "NOT_FOUND", message: "El vehículo seleccionado no está disponible para revisión." });
+      const reportInput = { ...input, vehicleLabel: `${vehicle.make} ${vehicle.model} ${vehicle.year}` };
+      const id = await db.createInspection(ctx.user.id, reportInput, access.workshop?.id);
+      await db.createNotification(vehicle.ownerId, "inspeccion", "Reporte de inspección disponible", `El vehículo ${reportInput.vehicleLabel} recibió un reporte de inspección verificable.`);
+      return { id, vehicleLabel: reportInput.vehicleLabel };
+    }),
   }),
   workshops: router({
     list: publicProcedure.query(() => db.listWorkshops()),

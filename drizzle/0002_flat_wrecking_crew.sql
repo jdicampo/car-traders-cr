@@ -1,0 +1,1 @@
+ALTER TABLE `inspectionReports` ADD `workshopId` int;

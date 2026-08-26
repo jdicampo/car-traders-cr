@@ -16,7 +16,7 @@ export const vehicleSchema = z.object({
 });
 
 export const inspectionSchema = z.object({
-  listingId: z.number().int().positive().optional(),
+  listingId: z.number().int().positive(),
   vehicleLabel: z.string().min(3).max(160),
   vin: z.string().min(6).max(32),
   plate: z.string().min(3).max(16),

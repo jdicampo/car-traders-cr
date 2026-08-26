@@ -34,3 +34,15 @@
 - [x] Probar el rechazo de una cita fuera de la disponibilidad habilitada del taller.
 - [x] Probar confirmación y reprogramación de una cita por el taller.
 - [x] Probar notificaciones al cliente y taller para confirmación, reprogramación y cancelación.
+- [x] Separar el registro de talleres en una pestaña dedicada.
+- [x] Crear un dashboard de talleres con acceso mediante el inicio de sesión de Google de Manus.
+- [x] Asignar y validar permisos de taller autorizado o administrador para crear revisiones.
+- [x] Vincular el selector de vehículos publicados con la creación de reportes de inspección.
+- [x] Generar y descargar reportes de estado vehicular en PDF.
+- [x] Probar el acceso autenticado, los permisos, la selección del vehículo y el reporte descargable.
+- [x] Separar el registro de talleres en una pestaña dedicada.
+- [x] Crear un dashboard de talleres para usuarios autorizados y administradores.
+- [x] Vincular el selector de vehículos publicados con la creación de reportes de inspección.
+- [x] Restringir la creación de inspecciones a perfiles de taller autorizados y administradores.
+- [x] Generar y descargar reportes de estado vehicular en PDF.
+- [x] Probar permisos de taller, selección de vehículo y generación de reporte descargable.
