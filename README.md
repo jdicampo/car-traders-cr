@@ -1,286 +1,288 @@
 # Car Traders
 
-Marketplace seguro de vehículos para Costa Rica. Car Traders conecta la compra, venta, inspección, financiamiento y gestión administrativa de vehículos usados en una sola experiencia web.
+A secure automotive marketplace for Costa Rica. Car Traders brings together used-vehicle shopping, vehicle sales, verified inspections, financing requests, workshop operations, and administrative moderation in one web experience.
 
-La plataforma está pensada para que la información de cada vehículo pase por una revisión antes de publicarse. Los documentos sensibles permanecen privados y el contacto comercial se centraliza en Car Traders.
+The platform is designed so that every submitted vehicle goes through a review before publication. Sensitive documents remain private, and commercial contact is centralized through Car Traders rather than exposed on public vehicle listings.
 
-## Estado del proyecto
+## Project status
 
-- Catálogo público de vehículos usados con búsqueda, filtros, ordenamiento y vista detallada.
-- Flujo autenticado para publicar vehículos.
-- Revisión administrativa obligatoria antes de mostrar un vehículo en el catálogo.
-- Documentos privados de aprobación para la persona propietaria y el equipo administrador.
-- Registro independiente de talleres y dashboard para mecánicos autorizados.
-- Reportes de inspección vinculados a vehículos y exportables a PDF.
-- Solicitudes de financiamiento para Costa Rica con consentimiento de consulta crediticia y documentos de respaldo.
-- Dashboard administrativo para vehículos, talleres, financiamientos, comentarios, etapas y auditoría.
-- Configuración administrable de correo, teléfono y WhatsApp.
-- Chat directo de WhatsApp mediante enlace `wa.me` e ícono flotante.
-- Paquetes de promoción Gold, Platinum y Black preparados como solicitudes de pago.
-- PayPal y Google Pay pendientes de activación productiva. El formulario no captura dinero mientras la pasarela no esté configurada.
+- Public used-vehicle catalog with search, filters, sorting, and detailed vehicle pages.
+- Authenticated workflow for submitting vehicles for sale.
+- Mandatory administrative review before a vehicle appears in the public catalog.
+- Private approval documents available only to the owner and authorized administrators.
+- Separate workshop registration and dashboard for authorized mechanics.
+- Inspection reports linked to vehicles and exportable as PDF files.
+- Costa Rica financing applications with credit-consultation consent and supporting documents.
+- Administrative dashboard for vehicles, workshops, financing applications, comments, stages, and audit history.
+- Admin-managed public contact settings for email, phone, and WhatsApp.
+- Direct WhatsApp contact through `wa.me` links and a floating chat icon.
+- Gold, Platinum, and Black promotion packages prepared as payment requests.
+- PayPal and Google Pay are prepared but not active in production. The current promotion form does not capture money until a payment provider is configured and server-side confirmation is implemented.
 
-## Funcionalidades principales
+## Main features
 
-### Comprar vehículos
+### Buy vehicles
 
-La ruta `/vehiculos` muestra únicamente vehículos aprobados y publicados. El catálogo permite filtrar por marca, modelo, tipo de carrocería, combustible, transmisión, ubicación y rango de precio. El ordenamiento da prioridad a las promociones activas cuando corresponde.
+The `/vehiculos` route displays only approved and published vehicles. The catalog supports filtering by make, model, body type, fuel, transmission, location, and price range. When applicable, active paid promotions influence the catalog order.
 
-Cada vehículo tiene una página propia en `/vehiculos/:id` con:
+Each vehicle has a dedicated page at `/vehiculos/:id` with:
 
-- Galería de fotografías.
-- Marca, modelo, año y kilometraje.
-- Cilindrada del motor.
-- Color, combustible, transmisión y tipo de carrocería.
-- Precio en colones.
-- Ubicación y descripción.
-- Estado de publicación.
-- Información de inspección cuando existe.
-- Acciones para solicitar financiamiento o coordinar contacto.
+- Photo gallery.
+- Make, model, year, and mileage.
+- Engine displacement.
+- Color, fuel type, transmission, and body type.
+- Price in Costa Rican colones.
+- Location and description.
+- Publication status.
+- Inspection information when available.
+- Actions to request financing or contact Car Traders.
 
-Los datos personales de quien publica el vehículo no se muestran en la ficha pública. La venta se gestiona a través de Car Traders.
+The seller's personal information is not displayed on the public vehicle page. Car Traders manages the sales contact process.
 
-### Vender un vehículo
+### Sell a vehicle
 
-La ruta `/vender` requiere iniciar sesión. El formulario solicita la información del vehículo, fotografías y los datos privados de contacto de la persona propietaria.
+The `/vender` route requires authentication. The form collects vehicle information, photographs, optional video, and the owner's private contact and approval documents.
 
-Los campos incluyen:
+The form includes:
 
-- Marca, modelo y año.
-- Kilometraje y cilindrada del motor.
-- Color, combustible, transmisión y tipo de carrocería.
-- Ubicación, precio y descripción.
-- Fotografías del vehículo.
-- Video opcional.
-- Tipo de propietario: persona física o persona jurídica.
-- Teléfono principal y teléfono secundario opcional.
-- Fotografía de la cédula.
-- Documento de Dekra.
-- Personería jurídica cuando corresponda.
+- Make, model, and year.
+- Mileage and engine displacement.
+- Color, fuel type, transmission, and body type.
+- Location, price, and description.
+- Vehicle photographs.
+- Optional video.
+- Owner type: individual or legal entity.
+- Primary phone number and optional secondary phone number.
+- Owner identification card photograph.
+- DEKRA document.
+- Legal-personhood document when the owner is a legal entity.
 
-Después del envío, el vehículo queda en estado `pendiente_aprobacion`. No aparece en el catálogo público hasta que un administrador lo aprueba.
+After submission, the vehicle enters `pending_approval` status. It is not shown in the public catalog until an administrator approves it and the required documents are present.
 
-El propietario puede consultar sus publicaciones y el estado de los documentos en `/mis-vehiculos`. Los documentos de aprobación no forman parte del catálogo ni de la página pública del vehículo.
+Owners can review their submissions and document status at `/mis-vehiculos`. Approval documents never become part of the catalog or the public vehicle page.
 
-### Verificación administrativa
+### Administrative verification
 
-El dashboard de `/admin` permite revisar tres tipos de solicitudes:
+The `/admin` dashboard lets authorized administrators review three request types:
 
-- Vehículos.
-- Talleres.
-- Solicitudes de crédito.
+- Vehicles.
+- Workshops.
+- Financing applications.
 
-Cada revisión puede avanzar por estas etapas:
+Each review can move through these stages:
 
-1. `recibido`
-2. `revision_inicial`
-3. `validacion`
-4. `decision_final`
+1. `received`
+2. `initial_review`
+3. `validation`
+4. `final_decision`
 
-Los estados disponibles son:
+Available review statuses are:
 
-- `pendiente`
-- `aprobado`
-- `rechazado`
-- `requiere_informacion`
+- `pending`
+- `approved`
+- `rejected`
+- `requires_information`
 
-El administrador puede agregar comentarios, registrar la decisión y consultar el historial. La aprobación de un vehículo valida que estén presentes los documentos obligatorios antes de cambiar el estado a `publicado`.
+Administrators can add comments, record decisions, and inspect the review history. A vehicle cannot be approved for publication if the required identification, DEKRA, or legal-personhood documents are missing.
 
-El acceso administrativo está restringido a usuarios con rol `admin` y a la cuenta administrativa autorizada del proyecto: `diegommacr@gmail.com`.
+Administrative access is restricted to users with the `admin` role and the project's authorized administrative account: `diegommacr@gmail.com`.
 
-### Talleres e inspecciones
+### Workshops and inspections
 
-El registro de talleres está separado del resto del marketplace en `/talleres/registro`. Un taller puede proporcionar:
+Workshop registration is separated from the rest of the marketplace at `/talleres/registro`. A workshop can provide:
 
-- Nombre del taller.
-- Nombre de contacto.
-- Teléfono y correo.
-- Ubicación.
-- Coordenadas para el mapa.
-- Fotografía.
-- Descripción del servicio.
-- Disponibilidad para recibir citas.
+- Workshop name.
+- Contact name.
+- Phone number and email address.
+- Location.
+- Map coordinates.
+- Photograph.
+- Service description.
+- Availability for appointments.
 
-La ruta `/talleres` muestra los talleres disponibles. Los usuarios autorizados pueden seleccionar horarios y reservar citas para revisar un vehículo.
+The `/talleres` route displays available workshops. Authenticated customers can select an available time and request an appointment to inspect a vehicle.
 
-El dashboard de talleres está en `/talleres/dashboard`. Solo pueden crear o editar inspecciones los usuarios autorizados como taller y los administradores.
+The workshop dashboard is available at `/talleres/dashboard`. Only authorized workshop users and administrators can create or edit inspection reports.
 
-Los reportes de inspección pueden vincularse a una publicación e incluyen:
+Inspection reports can be linked to a vehicle listing and include:
 
-- Identificación del vehículo.
-- VIN, placa y kilometraje.
-- Fecha de inspección.
-- Nombre del mecánico.
-- Dictamen general.
-- Lista de comprobación.
-- Notas técnicas.
-- Evidencia fotográfica.
+- Vehicle identification.
+- VIN, license plate, and mileage.
+- Inspection date.
+- Mechanic name.
+- Overall assessment.
+- Inspection checklist.
+- Technical notes.
+- Photo evidence.
 
-El informe puede descargarse en PDF mediante `jsPDF`.
+Reports can be downloaded as PDF files using `jsPDF`.
 
-### Financiamiento
+### Financing
 
-La ruta `/credito` permite iniciar una solicitud de financiamiento relacionada con un vehículo. El formulario contempla:
+The `/credito` route starts a financing application associated with a vehicle. The form supports:
 
-- Nombre completo y número de identificación.
-- Teléfono y correo.
-- Tipo de empleo.
-- Patrono o actividad económica.
-- Ingreso mensual.
-- Monto solicitado.
-- Plazo en meses.
-- Consentimiento para consulta crediticia.
-- Formulario SUGEF firmado.
-- Cédula.
-- Orden patronal o comprobante de ingresos, según corresponda.
+- Full name and identification number.
+- Phone number and email address.
+- Employment type.
+- Employer or economic activity.
+- Monthly income.
+- Requested amount.
+- Term in months.
+- Consent to a credit-bureau review.
+- Signed SUGEF form.
+- Identification card.
+- Employer certificate or other income evidence, as applicable.
 
-Las solicitudes pasan por estados administrativos y sus documentos se mantienen privados.
+Applications move through administrative review statuses, and their documents remain private.
 
-### Promociones
+### Promotion packages
 
-Después de enviar correctamente un vehículo y sus documentos, la persona propietaria puede seleccionar un paquete opcional:
+After a vehicle and its approval documents have been submitted successfully, the owner can optionally select a promotion package:
 
-| Paquete | Precio | Beneficio preparado |
+| Package | Price | Prepared benefit |
 | --- | ---: | --- |
-| Gold | US$20 | Mayor visibilidad en el catálogo. Puede incluir video promocional cuando la publicación esté aprobada y el pago confirmado. |
-| Platinum | US$30 | Prioridad sobre publicaciones estándar dentro del catálogo. |
-| Black | US$50 | Presencia destacada en la portada y prioridad máxima preparada. |
+| Gold | US$20 | Increased visibility in the catalog. It can include promotional video when the listing is approved and payment is confirmed. |
+| Platinum | US$30 | Priority placement above standard listings in the catalog. |
+| Black | US$50 | Featured presence on the home page and the highest prepared priority. |
 
-Actualmente la selección se guarda como una orden `pendiente`. Ningún vehículo se marca como destacado mientras el pago no se capture y confirme en el servidor.
+At present, package selection is stored as a `pending` order. No vehicle is marked as promoted until payment is captured and confirmed on the server.
 
-Consulta [`PAYPAL_ACTIVATION.md`](./PAYPAL_ACTIVATION.md) para el flujo requerido de PayPal, webhooks, credenciales y pruebas de Sandbox.
+See [`PAYPAL_ACTIVATION.md`](./PAYPAL_ACTIVATION.md) for the PayPal activation flow, webhook requirements, credentials, and Sandbox testing plan.
 
-## Arquitectura técnica
+## Technical architecture
 
-Car Traders usa una aplicación full-stack con frontend React y backend Express.
+Car Traders is a full-stack application with a React frontend and an Express backend.
 
-| Capa | Tecnología |
+| Layer | Technology |
 | --- | --- |
 | Frontend | React 19, Vite, TypeScript |
-| Estilos | Tailwind CSS 4, componentes Radix UI |
-| Navegación | Wouter |
-| Estado y datos | TanStack React Query y tRPC 11 |
+| Styling | Tailwind CSS 4, Radix UI components |
+| Routing | Wouter |
+| State and data fetching | TanStack React Query and tRPC 11 |
 | Backend | Express 4, Node.js, TypeScript |
-| Base de datos | MySQL/TiDB con Drizzle ORM |
-| Validación | Zod y React Hook Form |
-| Archivos | Almacenamiento S3 mediante referencias de archivo |
-| Mapas | Google Maps mediante el componente de mapas del proyecto |
-| PDFs | jsPDF |
-| Autenticación | OAuth configurado para acceso con Google, correo y proveedores disponibles |
-| Pruebas | Vitest y Playwright |
-| Despliegue | Webdev de Manus con dominio personalizado |
+| Database | MySQL/TiDB with Drizzle ORM |
+| Validation | Zod and React Hook Form |
+| Files | S3-backed storage through file references |
+| Maps | Google Maps through the project's map component |
+| PDF generation | jsPDF |
+| Authentication | OAuth configured for Google, email, and available sign-in providers |
+| Testing | Vitest and Playwright |
+| Deployment | Manus Webdev with a custom domain |
 
-El backend expone sus procedimientos bajo `/api/trpc`. Los tipos de entrada y salida se comparten entre cliente y servidor a través de tRPC.
+The backend exposes procedures under `/api/trpc`. Input and output types are shared between the frontend and backend through tRPC.
 
-## Estructura del repositorio
+## Repository structure
 
 ```text
 client/
+  public/
+    manus-routes.json  Source-of-truth route manifest for Preview and deployment tooling
   src/
-    components/       Componentes reutilizables y controles de interfaz
-    pages/            Vistas públicas, dashboards y formularios
-    contexts/         Contextos globales, incluido el tema
-    hooks/            Hooks de React
-    lib/              Cliente tRPC y utilidades
-    App.tsx           Rutas principales de la aplicación
-    index.css         Tokens y estilos globales
+    components/       Reusable components and interface controls
+    pages/            Public pages, forms, and dashboards
+    contexts/         Global contexts, including theme state
+    hooks/            React hooks
+    lib/              tRPC client and utilities
+    App.tsx           Main application routes
+    index.css         Global tokens and styles
 
 drizzle/
-  schema.ts           Tablas y tipos de la base de datos
-  relations.ts        Relaciones Drizzle
-  migrations/         Migraciones generadas
+  schema.ts           Database tables and types
+  relations.ts        Drizzle relations
+  migrations/         Generated migrations
 
 server/
-  db.ts               Consultas y operaciones persistentes
-  routers.ts          Procedimientos tRPC
-  storage.ts          Operaciones de almacenamiento
-  _core/              Integración de servidor, OAuth, contexto y runtime
+  db.ts               Persistent queries and database operations
+  routers.ts          tRPC procedures
+  storage.ts          Storage operations
+  _core/              Server, OAuth, context, and runtime integration
 
 shared/
-  Tipos y utilidades compartidos entre cliente y servidor
+  Shared types and utilities
 
 e2e/
-  Pruebas Playwright de navegación, responsive y layout
+  Playwright tests for navigation, responsive behavior, and layout
 
-PAYPAL_ACTIVATION.md  Guía para activar pagos reales
-WHATSAPP_CHAT.md       Documentación del chat directo de WhatsApp
-LOGO_REVIEW.md         Validación del logotipo responsive
-todo.md                Registro de funcionalidades y tareas del proyecto
+PAYPAL_ACTIVATION.md  Guide for enabling real payments
+WHATSAPP_CHAT.md       Direct WhatsApp contact documentation
+LOGO_REVIEW.md         Responsive logo validation notes
+todo.md                Project feature and delivery tracker
 ```
 
-## Modelo de datos
+## Data model
 
-Las tablas principales están definidas en `drizzle/schema.ts`:
+The main tables are defined in `drizzle/schema.ts`:
 
-- `users`: identidad, correo, método de inicio de sesión y rol.
-- `vehicles`: información del vehículo, medios, documentos privados, estado y promoción.
-- `inspectionReports`: reportes técnicos con checklist, dictamen y fotografías.
-- `workshops`: perfiles de talleres, ubicación y disponibilidad.
-- `workshopAvailability`: horarios habilitados por taller.
-- `appointments`: citas de inspección y sus estados.
-- `notifications`: notificaciones de citas, inspecciones, crédito y promociones.
-- `creditApplications`: solicitudes de financiamiento y documentos asociados.
-- `promotionOrders`: paquete elegido, precio, proveedor y estado de pago.
-- `adminReviews`: estado y etapa de cada revisión administrativa.
-- `adminReviewComments`: comentarios y eventos de auditoría.
-- `contactSettings`: correo, teléfono y WhatsApp públicos administrables.
+- `users`: identity, email, sign-in method, and role.
+- `vehicles`: vehicle details, media, private documents, review status, and promotion data.
+- `inspectionReports`: technical reports with checklists, assessments, and photographs.
+- `workshops`: workshop profiles, location, and availability.
+- `workshopAvailability`: appointment slots enabled by each workshop.
+- `appointments`: inspection appointments and their statuses.
+- `notifications`: notifications for appointments, inspections, financing, and promotions.
+- `creditApplications`: financing applications and associated documents.
+- `promotionOrders`: selected package, price, provider, and payment status.
+- `adminReviews`: review status and stage for each administrative request.
+- `adminReviewComments`: comments and audit events.
+- `contactSettings`: administrator-managed public email, phone, and WhatsApp settings.
 
-Las URLs de archivos se almacenan como referencias. Los bytes no se guardan dentro de las tablas de negocio.
+File URLs are stored as references. Business tables do not store file bytes directly.
 
-## Seguridad y privacidad
+## Security and privacy
 
-La plataforma aplica estas reglas:
+The platform applies the following rules:
 
-- Se requiere autenticación para publicar vehículos, consultar el área privada y usar dashboards.
-- La publicación pública depende de una aprobación administrativa.
-- La cédula, Dekra, personería, SUGEF y comprobantes de ingresos se manejan como documentos privados.
-- El correo y los teléfonos de quien publica no aparecen en el catálogo.
-- Los procedimientos administrativos están protegidos en el servidor por rol.
-- El propietario solo puede consultar los documentos de sus propios vehículos.
-- Los archivos se validan antes de registrarse.
-- PayPal no puede activar una promoción desde el navegador. La activación depende de la captura confirmada y de un webhook validado.
-- El chat actual de WhatsApp abre una conversación mediante `wa.me` y no almacena el contenido de los mensajes.
-- Las credenciales y secretos deben vivir en variables de entorno o en el gestor de secretos del entorno. No deben entrar al repositorio.
+- Authentication is required to submit vehicles, access private areas, and use dashboards.
+- Public publication depends on administrative approval.
+- Identification cards, DEKRA files, legal-personhood documents, SUGEF forms, and income evidence are handled as private documents.
+- A seller's email address and phone numbers never appear in the public catalog.
+- Administrative procedures are protected on the server by role.
+- Owners can access only the private documents belonging to their own vehicles.
+- Files are validated before they are registered.
+- PayPal cannot activate a promotion from the browser. Activation depends on a confirmed capture and a validated webhook.
+- The current WhatsApp chat opens a conversation through `wa.me` and does not store message contents.
+- Credentials and secrets must live in environment variables or the environment's secret manager. They must never be committed to the repository.
 
-## Requisitos
+## Requirements
 
-- Node.js compatible con el runtime del proyecto.
+- Node.js compatible with the project runtime.
 - pnpm 10.
-- MySQL o TiDB accesible mediante `DATABASE_URL`.
-- Variables de entorno de autenticación y runtime.
-- Credenciales del almacenamiento para archivos cuando se ejecute fuera del entorno administrado.
+- MySQL or TiDB accessible through `DATABASE_URL`.
+- Authentication and runtime environment variables.
+- Storage credentials for file uploads when running outside the managed environment.
 
-## Instalación local
+## Local installation
 
 ```bash
-git clone <URL_DEL_REPOSITORIO>
-cd autoseguro-cr
+git clone https://github.com/jdicampo/car-traders-cr.git
+cd car-traders-cr
 pnpm install
 pnpm db:push
 pnpm dev
 ```
 
-La aplicación de desarrollo inicia el servidor en el puerto `3000` salvo que el entorno indique otro valor.
+The development server uses port `3000` by default. If that port is occupied, the server searches for the next available port.
 
-## Variables de entorno
+## Environment variables
 
-El runtime administrado proporciona varias variables. Para un entorno local, configura como mínimo:
+The managed runtime supplies several variables. For a local environment, configure at least:
 
 ```bash
-DATABASE_URL=mysql://usuario:password@host:3306/base_de_datos
-JWT_SECRET=un_secreto_largo_y_aleatorio
-VITE_APP_ID=identificador_de_la_aplicacion
+DATABASE_URL=mysql://username:password@host:3306/database
+JWT_SECRET=a-long-random-secret
+VITE_APP_ID=application-id
 OAUTH_SERVER_URL=https://api.manus.im
-OWNER_OPEN_ID=identificador_del_propietario
-OWNER_NAME=Nombre del propietario
+OWNER_OPEN_ID=owner-identifier
+OWNER_NAME=Owner name
 BUILT_IN_FORGE_API_URL=https://...
 BUILT_IN_FORGE_API_KEY=...
 VITE_FRONTEND_FORGE_API_URL=https://...
 VITE_FRONTEND_FORGE_API_KEY=...
 ```
 
-No copies secretos reales en `.env`, el README, capturas ni commits. En producción, usa el administrador de secretos del proveedor.
+Never copy real secrets into `.env`, the README, screenshots, or commits. In production, use the provider's secret manager.
 
-Para activar pagos cuando exista una cuenta Business, agrega las credenciales únicamente del lado servidor:
+To activate payments once a Business account is available, add the credentials only on the server side:
 
 ```bash
 PAYPAL_CLIENT_ID=...
@@ -289,91 +291,91 @@ PAYPAL_WEBHOOK_ID=...
 PAYPAL_ENVIRONMENT=sandbox
 ```
 
-Los nombres finales deben coincidir con la implementación de la pasarela al momento de activarla. Primero se debe validar el flujo en Sandbox.
+The final variable names must match the payment implementation when the gateway is activated. Validate the full flow in PayPal Sandbox before enabling production payments.
 
-## Comandos disponibles
+## Available commands
 
 ```bash
-pnpm dev       # Servidor de desarrollo con recarga
-pnpm build     # Compilación de frontend y backend
-pnpm start     # Ejecutar la compilación de producción
-pnpm check     # Verificar tipos TypeScript
-pnpm test      # Ejecutar pruebas Vitest
-pnpm format    # Formatear archivos con Prettier
-pnpm db:push   # Generar y aplicar migraciones Drizzle
+pnpm dev       # Development server with hot reload
+pnpm build     # Build the frontend and backend
+pnpm start     # Run the production build
+pnpm check     # Check TypeScript types
+pnpm test      # Run Vitest tests
+pnpm format    # Format files with Prettier
+pnpm db:push   # Generate and apply Drizzle migrations
 ```
 
-Para ejecutar la prueba de layout del logo:
+To run the logo layout check:
 
 ```bash
 node e2e/logo-layout-check.mjs
 ```
 
-Para comprobar el menú móvil:
+To check the mobile navigation:
 
 ```bash
 node e2e/mobile-header-check.mjs
 ```
 
-## Pruebas
+## Testing
 
-La suite cubre contratos, autenticación, roles, visibilidad pública, privacidad de documentos, aprobación de vehículos, talleres, citas, promociones, WhatsApp, reportes PDF y dashboards.
+The test suite covers contracts, authentication, roles, public visibility, document privacy, vehicle approval, workshops, appointments, promotions, WhatsApp links, PDF reports, and dashboards.
 
-Las pruebas de servidor y lógica compartida se ejecutan con Vitest:
+Server and shared-logic tests run with Vitest:
 
 ```bash
 pnpm test
 ```
 
-Las comprobaciones E2E requieren una aplicación disponible y un navegador Playwright configurado. Las pruebas de layout verifican dimensiones, visibilidad y comportamiento responsive sin exponer documentos privados.
+End-to-end tests require a running application and a configured Playwright browser. Layout tests verify dimensions, visibility, and responsive behavior without exposing private documents.
 
-## Rutas de la aplicación
+## Application routes
 
-| Ruta | Acceso | Uso |
+| Route | Access | Purpose |
 | --- | --- | --- |
-| `/` | Público | Portada y búsqueda principal |
-| `/vehiculos` | Público | Catálogo de vehículos aprobados |
-| `/vehiculos/:id` | Público | Detalle y galería de un vehículo |
-| `/vender` | Autenticado | Publicar un vehículo |
-| `/mis-vehiculos` | Autenticado | Consultar publicaciones propias y documentos privados |
-| `/inspecciones` | Público | Información y reportes de inspección |
-| `/talleres` | Público | Directorio de talleres |
-| `/talleres/registro` | Autenticado | Registrar un taller |
-| `/talleres/dashboard` | Taller autorizado o admin | Gestionar inspecciones y citas |
-| `/credito` | Autenticado | Solicitar financiamiento |
-| `/admin` | Admin | Moderar solicitudes y administrar contacto |
+| `/` | Public | Home page and primary search |
+| `/vehiculos` | Public | Approved vehicle catalog |
+| `/vehiculos/:id` | Public | Vehicle details and photo gallery |
+| `/vender` | Authenticated | Submit a vehicle for sale |
+| `/mis-vehiculos` | Authenticated | Review personal submissions and private documents |
+| `/inspecciones` | Public | Inspection information and reports |
+| `/talleres` | Public | Workshop directory |
+| `/talleres/registro` | Authenticated | Register a workshop |
+| `/talleres/dashboard` | Authorized workshop or admin | Manage inspections and appointments |
+| `/credito` | Authenticated | Submit a financing application |
+| `/admin` | Admin | Moderate requests and manage contact settings |
 
-## Configuración de contacto y WhatsApp
+## Contact settings and WhatsApp
 
-El administrador puede actualizar el correo, teléfono y número de WhatsApp desde el panel. La cabecera, el pie de página, los botones de contacto y el ícono flotante usan esos valores.
+Administrators can update the public email address, phone number, and WhatsApp number from the dashboard. The header, footer, contact buttons, and floating chat icon use these values.
 
-La integración actual es un enlace directo a WhatsApp. No requiere API de Meta ni guarda mensajes. Para automatización futura se necesitará WhatsApp Business Platform, credenciales de Meta, webhook verificado y consentimiento para mensajes.
+The current integration is a direct WhatsApp link. It does not require the Meta API and does not store messages. Future automation would require WhatsApp Business Platform access, Meta credentials, a verified webhook, and consent for messaging.
 
-Consulta [`WHATSAPP_CHAT.md`](./WHATSAPP_CHAT.md) para más detalles.
+See [`WHATSAPP_CHAT.md`](./WHATSAPP_CHAT.md) for more details.
 
-## Despliegue
+## Deployment
 
-El proyecto está preparado para despliegue en el entorno Webdev del proyecto. Antes de publicar una versión:
+The project is prepared for deployment through the project's Manus Webdev environment. Before publishing a version:
 
-1. Ejecuta `pnpm check`.
-2. Ejecuta `pnpm test`.
-3. Ejecuta `pnpm build`.
-4. Verifica que las migraciones de base de datos estén aplicadas.
-5. Comprueba que no existan secretos en los archivos versionados.
-6. Revisa el flujo de aprobación y la visibilidad pública de vehículos.
-7. Verifica el menú móvil, el logo y el enlace de WhatsApp.
-8. Si hay pagos activos, prueba creación, aprobación, captura, cancelación y webhook inválido en Sandbox.
+1. Run `pnpm check`.
+2. Run `pnpm test`.
+3. Run `pnpm build`.
+4. Verify that database migrations are applied.
+5. Confirm that no secrets are present in versioned files.
+6. Review vehicle approval and public visibility behavior.
+7. Verify the mobile navigation, logo, and WhatsApp link.
+8. If payments are active, test order creation, approval, capture, cancellation, and invalid webhook signatures in Sandbox.
 
-El dominio productivo configurado para el proyecto es `cartraderscr.com` y su versión `www`.
+The configured production domain is `cartraderscr.com`, with `www.cartraderscr.com` also available.
 
-## Activación futura de pagos
+## Future payment activation
 
-La activación real de PayPal requiere una cuenta PayPal Business, credenciales Sandbox, una cuenta compradora de pruebas, endpoints seguros para crear y capturar órdenes, y validación de firma de webhooks.
+Real PayPal activation requires a PayPal Business account, Sandbox credentials, a test buyer account, secure endpoints for creating and capturing orders, and webhook-signature validation.
 
-Google Pay no debe integrarse como un formulario aislado. Requiere una pasarela compatible, configuración de comerciante, dominio validado y pruebas de tokenización. La opción debe activarse junto con un procesador que confirme el pago en servidor.
+Google Pay should not be added as an isolated form. It requires a compatible payment processor, merchant configuration, domain validation, and tokenization testing. It should be enabled together with a processor that confirms payment on the server.
 
-Hasta completar esos pasos, los paquetes de promoción permanecen en modo preparado y no generan cobros.
+Until those steps are complete, promotion packages remain in prepared mode and do not charge customers.
 
-## Licencia
+## License
 
-El proyecto declara licencia MIT en `package.json`. Revisa las obligaciones de las dependencias de terceros antes de redistribuir una instancia comercial.
+The project declares the MIT license in `package.json`. Review the obligations of third-party dependencies before redistributing a commercial instance.
