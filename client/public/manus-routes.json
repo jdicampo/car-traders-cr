@@ -1,0 +1,16 @@
+{
+  "routes": [
+    { "path": "/", "title": "Home" },
+    { "path": "/vehiculos", "title": "Vehicles" },
+    { "path": "/vehiculos/:id", "title": "Vehicle details" },
+    { "path": "/vender", "title": "Sell a vehicle" },
+    { "path": "/inspecciones", "title": "Inspections" },
+    { "path": "/mis-vehiculos", "title": "My vehicles" },
+    { "path": "/talleres", "title": "Workshops" },
+    { "path": "/talleres/registro", "title": "Workshop registration" },
+    { "path": "/talleres/dashboard", "title": "Workshop dashboard" },
+    { "path": "/credito", "title": "Financing" },
+    { "path": "/admin", "title": "Admin dashboard" },
+    { "path": "/404", "title": "Not found" }
+  ]
+}
